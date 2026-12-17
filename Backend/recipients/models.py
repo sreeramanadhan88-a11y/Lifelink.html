@@ -97,3 +97,36 @@ class RecipientDocument(models.Model):
     def __str__(self):
         return f"{self.recipient.user.username} - {self.title}"
 
+
+class RecipientDocument(models.Model):
+
+    class ReviewStatus(models.TextChoices):
+        PENDING = "PENDING", "Pending"
+        REVIEWED = "REVIEWED", "Reviewed"
+        REJECTED = "REJECTED", "Rejected"
+
+    recipient = models.ForeignKey(
+        RecipientProfile,
+        on_delete=models.CASCADE,
+        related_name="documents"
+    )
+
+    title = models.CharField(max_length=150)
+
+    file = models.FileField(
+        upload_to="recipient_documents/"
+    )
+
+    review_status = models.CharField(
+        max_length=20,
+        choices=ReviewStatus.choices,
+        default=ReviewStatus.PENDING
+    )
+
+    admin_notes = models.TextField(blank=True)
+
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.recipient.user.username} - {self.title}"
+

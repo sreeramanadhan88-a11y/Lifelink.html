@@ -27,6 +27,8 @@ class ProfileView(APIView):
             "message": "Authenticated successfully!"
         })
 
+    
+
 
 
     
